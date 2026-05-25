@@ -9,15 +9,18 @@ description: 当用户给定一个目标、并要求与 Codex 一起自主推进
 
 ## 适配到你的项目
 
-本 skill 从一个 monorepo（NestJS API + Next.js web + 共享 TS 包，Turborepo 风格）实战提炼。**核心原则、流程结构、Codex watchdog 口径都与项目无关，可直接套用**；使用前把下面这些占位符换成你项目的实际值（`init-task.sh` 顶部已集中成几个变量）：
+本 skill 从一个 monorepo（NestJS API + Next.js web + 共享 TS 包，Turborepo 风格）实战提炼。**核心原则、流程结构、Codex watchdog 口径都与项目无关，可直接套用。**
 
-| 占位符 | 含义 |
-|---|---|
-| `@<scope>/shared` | 你的 workspace 共享包名 |
-| `packages/shared` · `apps/api` · `apps/web` | 你的 monorepo 目录布局 |
-| `build:shared` · `build:api` · `typecheck:web` · `jest` | 你项目里对应的**非变异**检查命令 |
-| `.claude/worktrees/<slug>` | worktree 存放位置（这里沿用 Claude Code 默认目录） |
-| `next build` / `npm run build:web` | 你项目里那个**在 worktree 里会失败、必须交给 CI 的重型构建** |
+`init-task.sh` 会自动适配大多数 Turborepo 风格 monorepo（默认共享包目录 `packages/shared`、构建命令 `npm run build:shared`、包名从其 `package.json` 的 `name` 读、worktree 放 `.claude/worktrees/`）。不符合默认约定时用**环境变量**覆盖，无需改文件：
+
+| 环境变量 | 含义 | 默认 |
+|---|---|---|
+| `SHARED_DIR` | 共享包目录 | `packages/shared` |
+| `SHARED_PKG` | 共享包名 | 从 `$SHARED_DIR/package.json` 探测 |
+| `BUILD_SHARED_CMD` | 构建共享包的命令 | `npm run build:shared` |
+| `WORKTREE_BASE` | worktree 存放目录 | `.claude/worktrees` |
+
+正文里的 `build:api` / `typecheck:web` / `apps/api` / `apps/web` 是示例——换成你项目里对应的**非变异**检查命令和目录。`build:web`（即 `next build`）泛指那个「在 worktree 里会失败、必须交给 CI 的重型构建」。
 
 ## 四条核心原则
 

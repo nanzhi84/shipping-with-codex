@@ -2,7 +2,7 @@
 
 一套 **Claude Code（实现者）+ Codex（评审者）** 协作、把一个目标自主推进到「干净 PR + CI 绿」的工作流 skill。
 
-> 从一个 NestJS API + Next.js web + 共享 TS 包的 monorepo 实战提炼。本仓库是**通用模板**——`SKILL.md` 顶部的「适配到你的项目」列出了要替换的占位符（共享包名、目录布局、验证命令等）。核心原则、流程结构、Codex 假死判定（watchdog）与项目无关，可直接套用。
+> 从一个 NestJS API + Next.js web + 共享 TS 包的 monorepo 实战提炼，但**与项目无关**：`init-task.sh` 会自动探测共享包，默认适配 Turborepo 风格 monorepo，环境变量可覆盖（见 `SKILL.md`「适配到你的项目」）。核心原则、流程结构、Codex 假死判定（watchdog）都可直接套用。
 
 ## 触发
 
@@ -16,7 +16,7 @@
 git clone https://github.com/nanzhi84/shipping-with-codex ~/.claude/skills/shipping-with-codex
 ```
 
-Codex 侧同理，放到其 skills 目录。然后按 `SKILL.md` 顶部对照表改好占位符、`chmod +x init-task.sh`。
+Codex 侧同理，放到其 skills 目录。然后 `chmod +x init-task.sh`。大多数 Turborepo 风格 monorepo 零配置即可用；不符合默认约定时用环境变量覆盖（见 `SKILL.md`「适配到你的项目」）。
 
 ## 核心思路
 
